@@ -1,0 +1,38 @@
+:root {
+  font-family: Arial, sans-serif;
+  color: #1f2937;
+  background: #f3f4f6;
+}
+body { margin: 0; }
+.login-container, .dashboard {
+  box-sizing: border-box;
+  width: min(90%, 380px);
+  margin: 100px auto;
+  padding: 28px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+.login-container h1, .dashboard h1 { text-align: center; }
+.login-container label { display: block; margin: 14px 0 6px; }
+.login-container input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #9ca3af;
+  border-radius: 5px;
+}
+.login-container button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 11px;
+  border: 0;
+  border-radius: 5px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+.login-container [role="alert"] { color: #b91c1c; }
+.dashboard p { text-align: center; }
