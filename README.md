@@ -1,43 +1,37 @@
-# Login Application – Agent 2 Demo Repository
+# AAVA Demo Backend API
 
-A small React + Vite login application intended as sample source code for the
-Test Case to Automation Script Generation workflow.
+A small FastAPI backend for testing the Workflow 3 backend automation agent.
 
-## Run locally
-
-Requirements: Node.js and npm.
+## Setup
 
 ```bash
-npm install
-npm run dev
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# macOS/Linux:
+source .venv/bin/activate
+
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
 ```
 
-Open the Vite URL shown in the terminal (normally http://localhost:5173).
+## Endpoints
+
+- `GET /health` — health check
+- `POST /api/login` — login
+
+Interactive API documentation: http://127.0.0.1:8000/docs
 
 ## Demo credentials
 
-- Valid username: `admin@example.com`
-- Valid password: `Admin@123`
-- Invalid password example: `Wrong@123`
+- Username: `valid_user@example.com`
+- Password: `ValidPassword123`
 
-These are hard-coded demonstration values only. Do not use this implementation
-or credentials in production.
+## Expected login behavior
 
-## UI elements exposed for automation
+- Valid credentials: HTTP 200 with `success`, `message`, and `token`.
+- Invalid credentials: HTTP 401 with `detail`.
+- Missing required fields / invalid email: HTTP 422.
 
-| Element | Locator |
-|---|---|
-| Username input | `getByTestId('username')` |
-| Password input | `getByTestId('password')` |
-| Login button | `getByRole('button', { name: 'Login' })` |
-| Error message | `getByTestId('error-message')` |
-| Dashboard | `getByTestId('dashboard')` |
-
-## Behaviour
-
-1. Valid credentials display the dashboard.
-2. An incorrect password displays `Invalid username or password`.
-3. Empty username or password displays `Username and password are required`.
-
-This is client-side demo logic only. It has no backend, database, session
-management, or real authentication service.
+This is a local demonstration only. It uses an in-memory demo user and simplified
+SHA-256 password hashing. Do not deploy it or use real credentials.
